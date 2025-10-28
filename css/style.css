@@ -48,8 +48,8 @@ p {
 
 /* 결과 이미지 설정 (up/down/start/gameover등) */
 img {
-  width: 70%;
-  height: 200px;
+  width: 50%;
+  height: 250px;
   margin-top: 20px;
 }
 
