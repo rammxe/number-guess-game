@@ -1,0 +1,83 @@
+let randomNumber = 0;
+let inputNum = document.getElementById("inputNumber");
+let startBtn = document.getElementById("startButton");
+let result = document.getElementById("result");
+let resetBtn = document.getElementById("resetButton");
+let chanceArea = document.getElementById("chance");
+let chance = 5;
+let gameEnd = false;
+let inputNumList = [];
+let change = document.getElementById("changeImg");
+
+// 랜덤 번호 지정
+function computerNum() {
+  randomNumber = Math.floor(Math.random() * 100) + 1;
+  console.log(randomNumber);
+}
+// 버튼
+startBtn.addEventListener("click", start);
+resetBtn.addEventListener("click", reset);
+
+// 마우스로 입력창을 클릭할때 입력되어 있는 값을 리셋
+inputNum.addEventListener("focus", function () {
+  inputNum.value = "";
+});
+
+// startbutton을 눌렀을 때 반응
+function start() {
+  let inputNumValue = inputNum.value;
+
+  if (inputNumValue > 100 || inputNumValue < 1) {
+    result.textContent = "1부터 100사이의 숫자만 입력해주세요.";
+    return;
+  }
+
+  if (inputNumList.includes(inputNumValue)) {
+    result.textContent = "이미 입력한 숫자입니다.";
+    return;
+  }
+
+  chance--;
+
+  chanceArea.textContent = `남은 기회 : ${chance}`;
+
+  if (inputNumValue < randomNumber) {
+    change.src = "img/up.gif";
+    result.textContent = "UP!!";
+  } else if (inputNumValue > randomNumber) {
+    result.textContent = "DOWN!!";
+    change.src = "img/down.gif";
+  } else {
+    result.textContent = "정답입니다 Bingo!!!";
+    change.src = "img/bingo.gif";
+    gameEnd = true;
+  }
+
+  inputNumList.push(inputNumValue);
+
+  if (chance == 0) {
+    gameEnd = true;
+    result.textContent = "GAME OVER 😢";
+    change.src = "img/gameover2.gif"; // 마지막 기회 때 game over 이미지 표시
+  }
+
+  if (gameEnd == true) {
+    startBtn.disabled = true;
+    startBtn.style.backgroundColor = "rgba(75, 87, 255, 0.4)";
+    startBtn.style.cursor = "default";
+  }
+}
+
+// 리셋버튼 함수
+function reset() {
+  inputNumValue = "";
+  computerNum();
+  gameEnd = false;
+  chance = 5;
+  startBtn.disabled = false;
+  chanceArea.textContent = `남은 기회 : ${chance}`;
+  inputNumList = [];
+  change.src = "img/countdown.gif";
+}
+// 함수를 실행하는 것.
+computerNum();

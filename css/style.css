@@ -1,0 +1,114 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* 배경 및 기본 폰트 설정 */
+body {
+  background-image: url("../img/main.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 1000px;
+  background-position: 40%;
+  font-family: "Black Han Sans", sans-serif;
+  letter-spacing: 5px;
+}
+#container {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+/* 게임 박스 */
+#secondContainer {
+  width: 50%;
+  background-color: rgb(215, 137, 211, 0.3); /*반투명 보라색 배경으로 설정*/
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+
+  /* border: 1px solid red; */
+}
+
+/* 제목 스타일 */
+h1 {
+  margin-top: 50px;
+  font-size: 100px;
+  padding: 20px;
+}
+/* 설명 문구 (결과, 안내 등!) */
+p {
+  padding: 20px;
+  font-size: 40px;
+  color: white;
+}
+
+/* 결과 이미지 설정 (up/down/start/gameover등) */
+img {
+  width: 70%;
+  height: 200px;
+  margin-top: 20px;
+}
+
+/* 남은 기회 표시 영역 */
+#chance {
+  width: 100%;
+  padding: 10px;
+  color: #fff;
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  /* border: 1px solid red; */
+}
+/* 입력창 + 버튼  */
+.inputArea {
+  /* border: 1px solid red; */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 숫자 입력창 */
+#inputNumber {
+  width: 400px;
+  height: 50px;
+
+  /* margin-bottom: 20px; */
+  margin-right: 10px;
+  border-radius: 20px;
+  background-color: plum;
+
+  font-size: 20px;
+  text-align: center;
+}
+
+/* 입력 버튼 스타일 */
+#startButton {
+  width: 60px;
+  height: 60px;
+  margin-right: 10px;
+  border-radius: 50%;
+  border: none;
+  font-size: 20px;
+  color: #fff;
+  font-weight: bold;
+  background-color: rgba(75, 87, 255, 1);
+  cursor: pointer;
+}
+
+/* 재시작 버튼 스타일 */
+#resetButton {
+  width: 100px;
+  height: 50px;
+  margin: 10px 0px;
+  border-radius: 20px;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  background-color: lightcoral;
+  cursor: pointer;
+}

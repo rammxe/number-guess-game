@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:title" content="Random Number" />
+    <meta property="og:description" content="자신있으면 맞춰봐!" />
+    <meta property="og:image" content="Image/15457.jpg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <title>숫자 맞추기 게임</title>
+  </head>
+  <body>
+    <div id="container">
+      <div id="secondContainer">
+        <h1>숫자맞추기 게임!</h1>
+        <p>기회는 딱 5번!</p>
+        <img id="changeImg" src="img/start2.gif" alt="시작" />
+        <p id="result">도전?!</p>
+        <div id="chance">남은기회 : 5</div>
+        <div class="inputArea">
+          <input
+            id="inputNumber"
+            type="number"
+            placeholder="1부터 100까지 숫자를 입력하세요."
+          />
+          <button id="startButton">입력</button>
+          <button id="resetButton">RESET!</button>
+        </div>
+      </div>
+    </div>
+    <script src="js/custom2.js"></script>
+  </body>
+</html>
